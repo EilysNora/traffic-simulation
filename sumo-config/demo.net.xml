@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.6" junctionCornerDetail="5" limitTurnSpeed="5.50" 
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+     xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" 
+              convBoundary="-200.00,-100.00,100.00,100.00" 
+              origBoundary="10000000000.00,10000000000.00,-10000000000.00,-10000000000.00" 
+              projParameter="!"/>
+
+    <edge id=":gneJ1_0" function="internal">
+        <lane id=":gneJ1_0_0" index="0" speed="6.08" length="7.74" 
+              shape="101.60,96.80 101.30,98.90 100.40,100.40 98.90,101.30 96.80,101.60"/>
+    </edge>
+    <edge id=":gneJ1_1" function="internal">
+        <lane id=":gneJ1_1_0" index="0" speed="3.90" length="2.58" 
+              shape="96.80,98.40 97.50,98.30 98.00,98.00 98.30,97.50 98.40,96.80"/>
+    </edge>
+
+    <edge id="gneE0" from="gneJ0" to="gneJ1" priority="-1">
+        <lane id="gneE0_0" index="0" speed="13.89" length="296.80" 
+              shape="-200.00,98.40 96.80,98.40"/>
+    </edge>
+    <edge id="-gneE0" from="gneJ1" to="gneJ0" priority="-1">
+        <lane id="-gneE0_0" index="0" speed="13.89" length="296.80" 
+              shape="96.80,101.60 -200.00,101.60"/>
+    </edge>
+    <edge id="gneE2" from="gneJ1" to="gneJ4" priority="-1">
+        <lane id="gneE2_0" index="0" speed="13.89" length="196.80" 
+              shape="98.40,96.80 98.40,-100.00"/>
+    </edge>
+    <edge id="-gneE2" from="gneJ4" to="gneJ1" priority="-1">
+        <lane id="-gneE2_0" index="0" speed="13.89" length="196.80" 
+              shape="101.60,-100.00 101.60,96.80"/>
+    </edge>
+
+    <junction id="gneJ0" type="dead_end" x="-200.00" y="100.00" 
+              incLanes="-gneE0_0" intLanes="" 
+              shape="-200.00,100.00 -200.00,103.20 -200.00,100.00"/>
+    <junction id="gneJ1" type="traffic_light" x="100.00" y="100.00" 
+              incLanes="-gneE2_0 gneE0_0" intLanes=":gneJ1_0_0 :gneJ1_1_0" 
+              shape="103.20,96.80 96.80,96.80 96.80,103.20 100.36,102.49 101.60,101.60 102.49,100.36 103.02,98.76">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="gneJ4" type="dead_end" x="100.00" y="-100.00" 
+              incLanes="gneE2_0" intLanes="" 
+              shape="100.00,-100.00 96.80,-100.00 100.00,-100.00"/>
+
+    <connection from="-gneE2" to="-gneE0" fromLane="0" toLane="0" 
+                via=":gneJ1_0_0" tl="gneJ1" linkIndex="0" dir="l" state="O"/>
+    <connection from="gneE0" to="gneE2" fromLane="0" toLane="0" 
+                via=":gneJ1_1_0" tl="gneJ1" linkIndex="1" dir="r" state="O"/>
+    <connection from=":gneJ1_0" to="-gneE0" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":gneJ1_1" to="gneE2" fromLane="0" toLane="0" dir="r" state="M"/>
+
+</net>

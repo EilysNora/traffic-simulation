@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+    <tlLogic id="gneJ1" type="static" programID="custom" offset="0">
+        <phase duration="30" state="GGrr" name="Main Green"/>
+        <phase duration="3" state="yyrr" name="Main Yellow"/>
+        <phase duration="25" state="rrGG" name="Cross Green"/>
+        <phase duration="3" state="rryy" name="Cross Yellow"/>
+    </tlLogic>
+
+    <inductionLoop id="detector_E0" lane="gneE0_0" pos="250.0" 
+                   freq="60" file="detector_E0.xml"/>
+    <inductionLoop id="detector_E2_in" lane="-gneE2_0" pos="150.0" 
+                   freq="60" file="detector_E2.xml"/>
+    <laneAreaDetector id="area_E0" lane="gneE0_0" pos="200.0" 
+                      length="50.0" freq="60" file="area_E0.xml"/>
+
+</additional>
